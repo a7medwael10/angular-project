@@ -1,0 +1,63 @@
+<p-card header="Edit Student" styleClass="form-card">
+  <form class="student-form" (ngSubmit)="onSubmit()" *ngIf="student">
+    <div class="form-grid">
+
+      <div class="form-field">
+        <label for="editId">Student ID</label>
+        <input
+          id="editId"
+          type="number"
+          pInputText
+          placeholder="Enter ID"
+          [(ngModel)]="student.id"
+          name="editId"
+          class="form-input"
+          [disabled]="true"
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="editName">Full Name</label>
+        <input
+          id="editName"
+          type="text"
+          pInputText
+          placeholder="Enter name"
+          [(ngModel)]="student.name"
+          name="editName"
+          class="form-input"
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="editAge">Age</label>
+        <input
+          id="editAge"
+          type="number"
+          pInputText
+          placeholder="Enter age"
+          [(ngModel)]="student.age"
+          name="editAge"
+          class="form-input"
+        />
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <p-button
+        type="button"
+        label="Cancel"
+        icon="pi pi-times"
+        severity="secondary"
+        (onClick)="onCancel()"
+      />
+      <p-button
+        type="submit"
+        label="Update Student"
+        icon="pi pi-check"
+        severity="success"
+      />
+    </div>
+  </form>
+</p-card>

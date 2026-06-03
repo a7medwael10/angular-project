@@ -1,0 +1,21 @@
+<div class="category-tabs">
+  <button
+    id="filter-all"
+    class="tab-btn"
+    [class.active]="selectedCatId === null"
+    (click)="select(null)"
+  >
+    <i class="pi pi-th-large"></i> All
+  </button>
+
+  @for (cat of categories; track cat.id) {
+    <button
+      [id]="'filter-cat-' + cat.id"
+      class="tab-btn"
+      [class.active]="selectedCatId === cat.id"
+      (click)="select(cat.id)"
+    >
+      {{ cat.name }}
+    </button>
+  }
+</div>

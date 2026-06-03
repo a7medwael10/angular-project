@@ -1,0 +1,49 @@
+<header class="navbar">
+  <div class="navbar-brand">
+    <i class="pi pi-bolt brand-icon"></i>
+    <span>EduStore</span>
+  </div>
+  <nav class="navbar-nav">
+    <a
+      routerLink="/"
+      [routerLinkActiveOptions]="{exact: true}"
+      routerLinkActive="nav-link--active"
+      class="nav-link"
+    >
+      <i class="pi pi-home"></i>
+      Home
+    </a>
+    <a
+      routerLink="/students"
+      routerLinkActive="nav-link--active"
+      class="nav-link"
+    >
+      <i class="pi pi-users"></i>
+      Students
+    </a>
+    <a
+      routerLink="/products"
+      routerLinkActive="nav-link--active"
+      class="nav-link"
+    >
+      <i class="pi pi-shopping-bag"></i>
+      Products
+    </a>
+    <a
+      routerLink="/about"
+      routerLinkActive="nav-link--active"
+      class="nav-link"
+    >
+      <i class="pi pi-info-circle"></i>
+      About
+    </a>
+    <a
+      routerLink="/contact"
+      routerLinkActive="nav-link--active"
+      class="nav-link"
+    >
+      <i class="pi pi-envelope"></i>
+      Contact
+    </a>
+  </nav>
+</header>

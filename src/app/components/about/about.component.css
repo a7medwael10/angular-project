@@ -1,0 +1,10 @@
+.about-container {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+:host ::ng-deep .p-card {
+  max-width: 600px;
+  width: 100%;
+}

@@ -1,0 +1,5 @@
+/* ─── Main Content ───────────────────────────────────── */
+.main-content {
+  min-height: calc(100vh - 64px - 56px);
+  background: #f8f9ff;
+}

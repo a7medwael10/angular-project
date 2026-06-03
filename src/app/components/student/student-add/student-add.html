@@ -1,0 +1,55 @@
+<p-card header="Add New Student" styleClass="form-card">
+  <form class="student-form" (ngSubmit)="onSubmit()">
+    <div class="form-grid">
+
+      <div class="form-field">
+        <label for="addId">Student ID</label>
+        <input
+          id="addId"
+          type="number"
+          pInputText
+          placeholder="Enter ID"
+          [(ngModel)]="newStudent.id"
+          name="addId"
+          class="form-input"
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="addName">Full Name</label>
+        <input
+          id="addName"
+          type="text"
+          pInputText
+          placeholder="Enter name"
+          [(ngModel)]="newStudent.name"
+          name="addName"
+          class="form-input"
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="addAge">Age</label>
+        <input
+          id="addAge"
+          type="number"
+          pInputText
+          placeholder="Enter age"
+          [(ngModel)]="newStudent.age"
+          name="addAge"
+          class="form-input"
+        />
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <p-button
+        type="submit"
+        label="Add Student"
+        icon="pi pi-plus"
+        severity="success"
+      />
+    </div>
+  </form>
+</p-card>

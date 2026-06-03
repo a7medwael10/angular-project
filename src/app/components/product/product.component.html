@@ -1,0 +1,85 @@
+<section class="product-section">
+  <div class="section-header">
+    <h1 class="section-title">
+      <i class="pi pi-shopping-bag"></i> Product Catalog
+    </h1>
+    <p class="section-subtitle">Browse our collection across all categories</p>
+  </div>
+
+  <!-- Filter bar (child component) -->
+  <app-product-filter
+    [categories]="categories"
+    [selectedCatId]="selectedCatId"
+    (categorySelected)="onCategorySelected($event)"
+  />
+
+  <!-- Total price summary -->
+  <div class="total-banner">
+    <div class="total-info">
+      <i class="pi pi-tag total-icon"></i>
+      <span class="total-label">
+        Total value of
+        <strong>{{ filteredProducts.length }}</strong>
+        product{{ filteredProducts.length === 1 ? '' : 's' }}
+        @if (selectedCatId !== null) {
+          in <strong>{{ getCategoryName(selectedCatId) }}</strong>
+        }
+      </span>
+    </div>
+    <span class="total-price">${{ totalPrice.toFixed(2) }}</span>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="product-grid">
+    @for (product of filteredProducts; track product.id) {
+      <div class="product-card-wrapper">
+        <p-card styleClass="product-card">
+          <ng-template #header>
+            <div class="product-image-container">
+              <img
+                [src]="product.imgUrl"
+                [alt]="product.name"
+                class="product-image"
+              />
+              <div class="category-badge">{{ getCategoryName(product.catId) }}</div>
+            </div>
+          </ng-template>
+
+          <div class="product-body">
+            <h3 class="product-name">{{ product.name }}</h3>
+
+            <div class="product-meta">
+              <p-tag
+                [value]="getStockLabel(product.quantity)"
+                [severity]="getStockSeverity(product.quantity)"
+              />
+              @if (product.quantity > 0) {
+                <span class="quantity-text">
+                  <i class="pi pi-box"></i> {{ product.quantity }} left
+                </span>
+              }
+            </div>
+
+            <div class="product-footer">
+              <span class="product-price">${{ product.price.toFixed(2) }}</span>
+              <p-button
+                label="Add to Cart"
+                icon="pi pi-shopping-cart"
+                size="small"
+                severity="contrast"
+                [disabled]="product.quantity === 0"
+              />
+            </div>
+          </div>
+        </p-card>
+      </div>
+    }
+
+    @if (filteredProducts.length === 0) {
+      <div class="empty-state">
+        <i class="pi pi-inbox"></i>
+        <p>No products found in this category.</p>
+      </div>
+    }
+  </div>
+</section>

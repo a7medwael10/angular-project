@@ -1,0 +1,94 @@
+<section class="student-section">
+  <div class="section-header">
+    <h1 class="section-title">
+      <i class="pi pi-users"></i> Student Management
+    </h1>
+    <p class="section-subtitle">Manage and track student records efficiently</p>
+  </div>
+
+  <div class="layout-grid">
+    <!-- Left column: Table -->
+    <p-card styleClass="table-card">
+      <p-table
+        [value]="students"
+        [tableStyle]="{ 'min-width': '30rem' }"
+        styleClass="p-datatable-gridlines p-datatable-striped"
+        [paginator]="true"
+        [rows]="5"
+      >
+        <ng-template #header>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Actions</th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-student>
+          <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.age }}</td>
+            <td>
+              <div class="action-buttons">
+                <p-button
+                  icon="pi pi-eye"
+                  severity="info"
+                  size="small"
+                  (onClick)="viewDetails(student)"
+                  title="View Details"
+                />
+                <p-button
+                  icon="pi pi-pencil"
+                  severity="secondary"
+                  size="small"
+                  (onClick)="editStudent(student)"
+                  title="Edit Student"
+                />
+                <p-button
+                  icon="pi pi-trash"
+                  severity="danger"
+                  size="small"
+                  (onClick)="deleteStudent(student.id)"
+                  title="Delete Student"
+                />
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template #emptymessage>
+          <tr>
+            <td colspan="4" class="empty-message">No students found.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-card>
+
+    <!-- Right column: Add/Edit/Details Forms -->
+    <div class="action-panels">
+      <app-student-details 
+        *ngIf="selectedStudent && !editingStudent" 
+        [student]="selectedStudent">
+      </app-student-details>
+
+      <app-student-edit 
+        *ngIf="editingStudent" 
+        [student]="editingStudent"
+        (cancelEdit)="cancelEdit()">
+      </app-student-edit>
+
+      <app-student-add 
+        *ngIf="!selectedStudent && !editingStudent">
+      </app-student-add>
+      
+      <p-button 
+        *ngIf="selectedStudent || editingStudent"
+        label="Add New Student Instead"
+        icon="pi pi-plus"
+        severity="secondary"
+        styleClass="p-button-outlined w-full"
+        (onClick)="selectedStudent = null; editingStudent = null;"
+      ></p-button>
+    </div>
+  </div>
+</section>
